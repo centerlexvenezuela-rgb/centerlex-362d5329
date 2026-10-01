@@ -78,7 +78,8 @@ export const exportToDocx = async (title: string, html: string) => {
   const PAGE_WIDTH_DXA = 12_240;
   const PAGE_HEIGHT_DXA = 18_709;
   const MARGIN_SIDE_DXA = 1_417;
-  const MARGIN_TOP_DXA = 2_835;
+  const ODD_MARGIN_TOP_DXA = 2_835;
+  const EVEN_MARGIN_TOP_DXA = 1_417;
   const MARGIN_BOTTOM_DXA = 1_134;
   const CONTENT_WIDTH_PX = ((PAGE_WIDTH_DXA - (MARGIN_SIDE_DXA * 2)) / 1_440) * 96;
 
@@ -157,12 +158,12 @@ export const exportToDocx = async (title: string, html: string) => {
     const lineSpacing = isOddPage ? 491 : 475;
     return pageLines.map((line, lineIndex) => new Paragraph({
         children: [new TextRun({ text: line.text, bold: line.bold, font: "Arial", size: 24 })],
-        alignment: line.alignment === AlignmentType.JUSTIFIED || !line.alignment
-          ? AlignmentType.DISTRIBUTE
-          : line.alignment,
+        alignment: line.alignment ?? AlignmentType.JUSTIFIED,
         pageBreakBefore: index > 0 && lineIndex === 0,
         spacing: {
-          before: isOddPage && lineIndex === 0 ? 1_418 : 0,
+          before: isOddPage && lineIndex === 0
+            ? ODD_MARGIN_TOP_DXA - EVEN_MARGIN_TOP_DXA
+            : 0,
           after: 0,
           line: lineSpacing,
           lineRule: LineRuleType.EXACT,
@@ -177,7 +178,7 @@ export const exportToDocx = async (title: string, html: string) => {
         page: {
           size: { width: PAGE_WIDTH_DXA, height: PAGE_HEIGHT_DXA },
           margin: {
-            top: 1_417,
+            top: EVEN_MARGIN_TOP_DXA,
             right: MARGIN_SIDE_DXA,
             bottom: MARGIN_BOTTOM_DXA,
             left: MARGIN_SIDE_DXA,
