@@ -157,7 +157,9 @@ export const exportToDocx = async (title: string, html: string) => {
     const lineSpacing = isOddPage ? 491 : 475;
     return pageLines.map((line, lineIndex) => new Paragraph({
         children: [new TextRun({ text: line.text, bold: line.bold, font: "Arial", size: 24 })],
-        alignment: line.alignment ?? AlignmentType.JUSTIFIED,
+        alignment: line.alignment === AlignmentType.JUSTIFIED || !line.alignment
+          ? AlignmentType.DISTRIBUTE
+          : line.alignment,
         pageBreakBefore: index > 0 && lineIndex === 0,
         spacing: {
           before: isOddPage && lineIndex === 0 ? 1_418 : 0,
