@@ -76,7 +76,7 @@ export const exportToDocx = async (title: string, html: string) => {
   type AlignmentValue = (typeof AlignmentType)[keyof typeof AlignmentType];
   type JudicialLine = { text: string; bold?: boolean; alignment?: AlignmentValue };
   const PAGE_WIDTH_DXA = 12_240;
-  const PAGE_HEIGHT_DXA = 18_720;
+  const PAGE_HEIGHT_DXA = 18_709;
   const MARGIN_SIDE_DXA = 1_417;
   const MARGIN_TOP_DXA = 2_835;
   const MARGIN_BOTTOM_DXA = 1_134;
@@ -153,12 +153,20 @@ export const exportToDocx = async (title: string, html: string) => {
 
   const judicialParagraphs = pages.flatMap((pageLines, index) => {
     const pageNumber = index + 1;
-    const lineSpacing = pageNumber % 2 === 1 ? 491 : 433;
+    const isOddPage = pageNumber % 2 === 1;
+    const lineSpacing = isOddPage ? 491 : 475;
     return pageLines.map((line, lineIndex) => new Paragraph({
         children: [new TextRun({ text: line.text, bold: line.bold, font: "Arial", size: 24 })],
-        alignment: line.alignment ?? AlignmentType.JUSTIFIED,
+        alignment: line.alignment === AlignmentType.JUSTIFIED || !line.alignment
+          ? AlignmentType.DISTRIBUTE
+          : line.alignment,
         pageBreakBefore: index > 0 && lineIndex === 0,
-        spacing: { before: 0, after: 0, line: lineSpacing, lineRule: LineRuleType.EXACT },
+        spacing: {
+          before: isOddPage && lineIndex === 0 ? 1_418 : 0,
+          after: 0,
+          line: lineSpacing,
+          lineRule: LineRuleType.EXACT,
+        },
       }));
   });
 
@@ -169,7 +177,7 @@ export const exportToDocx = async (title: string, html: string) => {
         page: {
           size: { width: PAGE_WIDTH_DXA, height: PAGE_HEIGHT_DXA },
           margin: {
-            top: MARGIN_TOP_DXA,
+            top: 1_417,
             right: MARGIN_SIDE_DXA,
             bottom: MARGIN_BOTTOM_DXA,
             left: MARGIN_SIDE_DXA,
