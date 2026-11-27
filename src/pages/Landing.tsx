@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { ReportPaymentDialog } from "@/components/ReportPaymentDialog";
 import { InstallAppButton } from "@/components/InstallAppButton";
+import { SupportButton } from "@/components/SupportButton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -120,7 +121,7 @@ const Landing = () => {
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/registro">Registrarse — 7 días gratis</Link>
+              <Link to="/registro">Registrarse — 15 días gratis</Link>
             </Button>
             <Button onClick={scrollToContact} size="lg" variant="outline">
               <Send className="h-5 w-5 mr-2" /> {c.hero_cta_secondary}
@@ -260,6 +261,7 @@ const Landing = () => {
             <Link to="/privacidad" className="hover:text-accent transition-colors">Política de privacidad</Link>
             <span className="opacity-40">·</span>
             <Link to="/terminos" className="hover:text-accent transition-colors">Términos y condiciones</Link>
+            <SupportButton />
           </div>
         </div>
       </footer>

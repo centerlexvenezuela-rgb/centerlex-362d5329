@@ -1,6 +1,6 @@
 import { adminClient, corsHeaders, json, sendTelegram } from "../_shared/telegram.ts";
 
-const TRIAL_DAYS = 7;
+import { TRIAL_DAYS, trialEndsAt } from "../_shared/trial.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       return json({ error: msg }, 400);
     }
 
-    const trialEnds = new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const trialEnds = trialEndsAt();
 
     const { error: roleErr } = await admin
       .from("user_roles")

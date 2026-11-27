@@ -162,7 +162,7 @@ const Auth = () => {
             <div className="text-center text-sm">
               ¿No tiene cuenta?{" "}
               <Link to="/registro" className="text-accent underline hover:opacity-80">
-                Regístrese y pruebe 7 días gratis
+                Regístrese y pruebe 15 días gratis
               </Link>
             </div>
             <div className="flex justify-center">

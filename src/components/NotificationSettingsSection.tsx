@@ -16,6 +16,8 @@ const KEYS = [
   { key: "telegram_signups_chat_id", label: "Bot de registros — Chat ID" },
   { key: "telegram_inactive_token", label: "Bot de cuentas inactivas — Token" },
   { key: "telegram_inactive_chat_id", label: "Bot de cuentas inactivas — Chat ID" },
+  { key: "telegram_support_token", label: "Bot de soporte — Token" },
+  { key: "telegram_support_chat_id", label: "Bot de soporte — Chat ID" },
 ] as const;
 
 export const NotificationSettingsSection = () => {
@@ -26,7 +28,7 @@ export const NotificationSettingsSection = () => {
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState<string | null>(null);
 
-  const testBot = async (kind: "payments" | "signups" | "inactive") => {
+  const testBot = async (kind: "payments" | "signups" | "inactive" | "support") => {
     setTesting(kind);
     const { data, error } = await supabase.functions.invoke("notify-test", { body: { kind } });
     setTesting(null);
@@ -86,7 +88,7 @@ export const NotificationSettingsSection = () => {
       </div>
       <p className="text-sm text-muted-foreground mb-4">
         Configure los bots de Telegram que reciben los avisos de pagos, registros nuevos y
-        contactos de cuentas inactivas.
+        contactos de cuentas inactivas y solicitudes de soporte.
       </p>
 
       {loading ? (
@@ -99,6 +101,7 @@ export const NotificationSettingsSection = () => {
                 <Label htmlFor={key}>{label}</Label>
                 <Input
                   id={key}
+                  type={key.endsWith("token") ? "password" : "text"}
                   value={values[key] ?? ""}
                   onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
                   placeholder={key.endsWith("chat_id") ? "-1001234567890" : "123456:ABC-DEF..."}
@@ -127,6 +130,7 @@ export const NotificationSettingsSection = () => {
               { kind: "payments", label: "Probar bot de pagos" },
               { kind: "signups", label: "Probar bot de registros" },
               { kind: "inactive", label: "Probar bot de inactivas" },
+              { kind: "support", label: "Probar bot de soporte" },
             ] as const).map(({ kind, label }) => (
               <Button
                 key={kind}

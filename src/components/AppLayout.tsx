@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { SupportButton } from "@/components/SupportButton";
 
 type NavItem = { to: string; label: string; icon: typeof Scale; end?: boolean };
 const baseNav: NavItem[] = [
@@ -168,10 +169,13 @@ export const AppLayout = () => {
         </div>
       </div>
 
-      <main className="flex-1 md:pt-0 pt-[68px] overflow-auto">
+      <main className="flex-1 min-w-0 flex flex-col md:pt-0 pt-[68px] overflow-auto">
         <div className="container max-w-7xl py-6 md:py-8 mt-5 md:mt-0">
           <Outlet />
         </div>
+        <footer className="mt-auto border-t px-4 py-3 flex justify-end">
+          <SupportButton />
+        </footer>
       </main>
     </div>
   );

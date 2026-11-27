@@ -42,7 +42,7 @@ const Signup = () => {
       toast.success("Cuenta creada. Ya puede iniciar sesión.");
       return navigate("/auth");
     }
-    toast.success("¡Bienvenido! Tiene 7 días de prueba gratuita.");
+    toast.success("¡Bienvenido! Tiene 15 días de prueba gratuita.");
     navigate("/app");
   };
 
@@ -63,7 +63,7 @@ const Signup = () => {
           </div>
           <div>
             <h1 className="font-serif text-2xl">Registro de abogados</h1>
-            <p className="text-sm text-muted-foreground">7 días de prueba gratuita en {branding.app_title}</p>
+            <p className="text-sm text-muted-foreground">15 días de prueba gratuita en {branding.app_title}</p>
           </div>
         </div>
 

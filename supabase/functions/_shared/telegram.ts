@@ -9,11 +9,17 @@ export const corsHeaders = {
 
 export const adminClient = () =>
   createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    requiredEnv("SUPABASE_URL"),
+    requiredEnv("SUPABASE_SERVICE_ROLE_KEY"),
   );
 
-export type BotKind = "payments" | "signups" | "inactive";
+function requiredEnv(name: string): string {
+  const value = Deno.env.get(name);
+  if (!value) throw new Error(`${name} is not configured`);
+  return value;
+}
+
+export type BotKind = "payments" | "signups" | "inactive" | "support";
 
 export async function sendTelegram(kind: BotKind, text: string) {
   const admin = adminClient();
@@ -47,6 +53,8 @@ export async function sendTelegram(kind: BotKind, text: string) {
     console.error(`Telegram (${kind}) error`, resp.status, body);
     return { sent: false, reason: body };
   }
+  const result = await resp.json();
+  if (!result.ok) return { sent: false, reason: "telegram_rejected" };
   return { sent: true };
 }
 
