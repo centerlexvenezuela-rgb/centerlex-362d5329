@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ReportPaymentDialog } from "@/components/ReportPaymentDialog";
+import { SupportButton } from "@/components/SupportButton";
 import { AlertTriangle, Loader2, LogOut, Scale } from "lucide-react";
 import { toast } from "sonner";
 
@@ -88,6 +89,7 @@ const AccountDisabled = () => {
 
         <div className="mt-6 text-center text-xs text-muted-foreground">
           <Link to="/" className="hover:text-accent">Volver al inicio</Link>
+          <div className="mt-2"><SupportButton /></div>
         </div>
       </Card>
     </div>
