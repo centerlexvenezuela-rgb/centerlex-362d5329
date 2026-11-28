@@ -256,6 +256,9 @@ const Landing = () => {
       {/* Footer */}
       <footer className="border-t bg-card">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-muted-foreground">
+          <div className="mb-5 flex justify-center">
+            <SupportButton variant="footer" />
+          </div>
           <div>{t(c.footer_text)}</div>
           <div className="mt-1.5 flex items-center justify-center gap-3 text-[11px]">
             <Link to="/privacidad" className="hover:text-accent transition-colors">Política de privacidad</Link>
@@ -264,8 +267,6 @@ const Landing = () => {
           </div>
         </div>
       </footer>
-
-      <SupportButton variant="floating" />
     </div>
   );
 };

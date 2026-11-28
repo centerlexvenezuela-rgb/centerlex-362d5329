@@ -18,12 +18,11 @@ export function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-type SupportVariant = "inline" | "floating" | "panel";
+type SupportVariant = "inline" | "footer" | "panel";
 
 const triggerClasses: Record<SupportVariant, string> = {
   inline: "h-9 bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover px-4 text-sm",
-  floating:
-    "fixed bottom-5 right-5 z-50 h-14 rounded-full bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover px-6 text-base shadow-elegant",
+  footer: "h-14 rounded-full bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover px-6 text-base shadow-elegant",
   panel: "h-14 w-full sm:w-auto rounded-lg bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover px-8 text-lg",
 };
 
@@ -65,7 +64,7 @@ export function SupportButton({ variant = "inline" }: { variant?: SupportVariant
           {variant === "panel" ? "Soporte Técnico" : "Soporte"}
         </Button>
       </PopoverTrigger>
-      <PopoverContent side="top" align="end" className="w-80 max-w-[calc(100vw-2rem)] max-h-[80dvh] overflow-y-auto" aria-label="Soporte técnico">
+      <PopoverContent side="top" align={variant === "footer" ? "center" : "end"} className="w-80 max-w-[calc(100vw-2rem)] max-h-[80dvh] overflow-y-auto" aria-label="Soporte técnico">
         <h2 className="font-serif text-lg mb-3">Soporte técnico</h2>
         <form onSubmit={submit} className="space-y-3">
           <div className="space-y-1.5">
