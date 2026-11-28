@@ -5,6 +5,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { useAuth } from "@/hooks/useAuth";
 import { Card } from "@/components/ui/card";
 import { ReportPaymentDialog } from "@/components/ReportPaymentDialog";
+import { SupportButton } from "@/components/SupportButton";
 import { Users, Calendar, FolderOpen, MessageSquare, ArrowRight, Calculator, IdCard } from "lucide-react";
 
 const Dashboard = () => {
@@ -84,6 +85,8 @@ const Dashboard = () => {
           </Link>
         ))}
       </div>
+
+      <SupportButton variant="panel" />
 
       {profile?.ai_enabled && (
         <Card className="p-8 bg-gradient-hero text-primary-foreground shadow-elegant">

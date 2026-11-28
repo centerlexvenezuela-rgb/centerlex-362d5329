@@ -261,10 +261,11 @@ const Landing = () => {
             <Link to="/privacidad" className="hover:text-accent transition-colors">Política de privacidad</Link>
             <span className="opacity-40">·</span>
             <Link to="/terminos" className="hover:text-accent transition-colors">Términos y condiciones</Link>
-            <SupportButton />
           </div>
         </div>
       </footer>
+
+      <SupportButton variant="floating" />
     </div>
   );
 };

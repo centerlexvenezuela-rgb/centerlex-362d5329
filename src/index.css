@@ -28,6 +28,11 @@
     --accent-foreground: 220 55% 12%;
     --accent-soft: 40 50% 88%;
 
+    /* Verde WhatsApp (fijo, igual en claro y oscuro) */
+    --whatsapp: 142 71% 49%;
+    --whatsapp-hover: 142 71% 39%;
+    --whatsapp-foreground: 0 0% 100%;
+
     --secondary: 220 25% 93%;
     --secondary-foreground: 220 45% 18%;
 
