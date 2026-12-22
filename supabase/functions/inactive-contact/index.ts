@@ -1,3 +1,4 @@
+import { escapeTelegramHtml } from "../_shared/support.ts";
 import { adminClient, corsHeaders, json, sendTelegram } from "../_shared/telegram.ts";
 
 Deno.serve(async (req) => {
@@ -23,11 +24,11 @@ Deno.serve(async (req) => {
     });
 
     const text =
-      `⛔️ <b>Contacto de cuenta inactiva</b>\n` +
-      `Nombre: ${name}\n` +
-      `Email: ${email || "—"}\n` +
-      `Teléfono: ${phone || "—"}\n` +
-      `Mensaje: ${message}`;
+      `⛔️ <b>Contacto — cuenta inactiva</b>\n` +
+      `Nombre: ${escapeTelegramHtml(String(name))}\n` +
+      `Email: ${escapeTelegramHtml(String(email || "—"))}\n` +
+      `Teléfono: ${escapeTelegramHtml(String(phone || "—"))}\n` +
+      `Mensaje: ${escapeTelegramHtml(String(message))}`;
     const notified = await sendTelegram("inactive", text);
 
     return json({ ok: true, notified });

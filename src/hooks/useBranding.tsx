@@ -34,6 +34,25 @@ export interface LandingContent {
   directory_button_url: string;
   install_button_label: string;
   install_button_url: string;
+  downloads_title: string;
+  downloads_description: string;
+  windows_title: string;
+  windows_description: string;
+  windows_systems: string;
+  windows_image: string;
+  windows_button_label: string;
+  android_title: string;
+  android_description: string;
+  android_systems: string;
+  android_image: string;
+  android_button_label: string;
+  android_url: string;
+  pwa_title: string;
+  pwa_description: string;
+  pwa_systems: string;
+  pwa_image: string;
+  pwa_button_label: string;
+
 
 }
 
@@ -74,6 +93,25 @@ export const defaultLandingContent: LandingContent = {
   directory_button_url: "",
   install_button_label: "Descargar App",
   install_button_url: "",
+  downloads_title: "Descargue CenterLex",
+  downloads_description: "Elija la opción adecuada para su dispositivo y lleve su oficina jurídica con usted.",
+  windows_title: "CenterLex para Windows",
+  windows_description: "Acceda a CenterLex desde su computadora con la versión disponible en Microsoft Store. La tienda le indicará los requisitos y los pasos de instalación.",
+  windows_systems: "Computadoras con Windows · Microsoft Store",
+  windows_image: "",
+  windows_button_label: "Descargar para Windows",
+  android_title: "CenterLex para Android",
+  android_description: "Descargue el archivo APK proporcionado por CenterLex e instálelo en Android. Esta versión abre la aplicación web en una ventana integrada y requiere conexión a internet. Instale únicamente archivos de confianza; Android puede solicitar autorización para instalar desde su navegador.",
+  android_systems: "Teléfonos y tabletas Android · Archivo APK",
+  android_image: "",
+  android_button_label: "Descargar para Android",
+  android_url: "",
+  pwa_title: "CenterLex en su teléfono",
+  pwa_description: "Añada CenterLex a su pantalla de inicio, con su nombre e icono, sin descargar un APK. El navegador solicita confirmar la instalación; si no ofrece el aviso automático, verá instrucciones para hacerlo manualmente. Requiere conexión a internet.",
+  pwa_systems: "Android (Chrome) · iPhone y iPad (Safari)",
+  pwa_image: "",
+  pwa_button_label: "Instalar en tu teléfono móvil",
+
 };
 
 

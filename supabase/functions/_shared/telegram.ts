@@ -1,11 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.74.0";
 
-export const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+export { corsHeaders };
+import { notificationKeys, type BotKind } from "./notification-routing.ts";
+export type { BotKind } from "./notification-routing.ts";
 
 export const adminClient = () =>
   createClient(
@@ -19,12 +17,10 @@ function requiredEnv(name: string): string {
   return value;
 }
 
-export type BotKind = "payments" | "signups" | "inactive" | "support";
 
 export async function sendTelegram(kind: BotKind, text: string) {
   const admin = adminClient();
-  const tokenKey = `telegram_${kind}_token`;
-  const chatKey = `telegram_${kind}_chat_id`;
+  const { tokenKey, chatKey } = notificationKeys(kind);
   const { data } = await admin
     .from("notification_settings")
     .select("key, value")

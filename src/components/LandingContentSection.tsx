@@ -85,12 +85,44 @@ const groups: Group[] = [
     ],
   },
   {
-    title: "Botón «Descargar App» (encabezado de inicio)",
-    description:
-      "Texto y enlace del botón en la parte superior derecha de la página de inicio. Se abre en una pestaña nueva. Si deja el enlace vacío, el botón intentará instalar la aplicación (PWA).",
+    title: "Página de descargas — presentación",
+    description: "El encabezado abre /descargas. El enlace existente se conserva para Windows. Las imágenes se configuran con su URL; si se deja vacía se usa el logo de la aplicación.",
     fields: [
-      { key: "install_button_label", label: "Texto del botón" },
-      { key: "install_button_url", label: "Enlace (URL)", hint: "Ej.: https://ejemplo.com/app.apk" },
+      { key: "install_button_label", label: "Texto del botón del encabezado" },
+      { key: "downloads_title", label: "Título de la página" },
+      { key: "downloads_description", label: "Descripción de la página", multiline: true },
+    ],
+  },
+  {
+    title: "Descarga — Windows",
+    fields: [
+      { key: "windows_title", label: "Título" },
+      { key: "windows_description", label: "Descripción", multiline: true },
+      { key: "windows_systems", label: "Sistemas compatibles y formato" },
+      { key: "windows_image", label: "URL de la imagen" },
+      { key: "windows_button_label", label: "Texto del botón (puede incluir versión)" },
+      { key: "install_button_url", label: "Enlace de descarga (HTTPS)" },
+    ],
+  },
+  {
+    title: "Descarga — Android APK",
+    fields: [
+      { key: "android_title", label: "Título" },
+      { key: "android_description", label: "Descripción", multiline: true },
+      { key: "android_systems", label: "Sistemas compatibles y formato" },
+      { key: "android_image", label: "URL de la imagen" },
+      { key: "android_button_label", label: "Texto del botón (puede incluir versión)" },
+      { key: "android_url", label: "Enlace de descarga (HTTPS)" },
+    ],
+  },
+  {
+    title: "Descarga — PWA",
+    fields: [
+      { key: "pwa_title", label: "Título" },
+      { key: "pwa_description", label: "Descripción", multiline: true },
+      { key: "pwa_systems", label: "Sistemas compatibles y formato" },
+      { key: "pwa_image", label: "URL de la imagen" },
+      { key: "pwa_button_label", label: "Texto del botón (puede incluir versión)" },
     ],
   },
 

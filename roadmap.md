@@ -1,5 +1,7 @@
-# Cambios solicitados
-- [x] Cambiar la prueba de nuevos registros y todos sus anuncios a 15 días sin alterar el bloqueo ni los datos existentes.
-- [x] Añadir soporte público y en cuentas de abogados, con Telegram configurable por el administrador y respuesta por WhatsApp.
-- [x] Verificar siete reglas, formularios en móvil y computadora, cuenta de abogado y configuración del administrador.
-- [ ] Confirmar entrega final en Telegram: pendiente de que el administrador guarde el token y Chat ID del bot de soporte en Notificaciones y avisos. El envío real devuelve correctamente «soporte aún no configurado» sin perder la consulta.
+# Tareas actuales
+- [x] Página de descargas editable y navegación desde el inicio.
+- [x] Mantener instalación PWA y enlaces Windows/APK configurables.
+- [x] Centralizar Telegram e incorporar los contactos de la landing.
+- [x] Comprobar interfaz, pruebas y despliegue de avisos.
+
+Pendiente de contenido del administrador: enlace del APK y personalización opcional de imágenes y textos. La instalación real debe confirmarse en un teléfono desde el sitio publicado.

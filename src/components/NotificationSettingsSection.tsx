@@ -10,14 +10,8 @@ import { useBranding } from "@/hooks/useBranding";
 import { toast } from "sonner";
 
 const KEYS = [
-  { key: "telegram_payments_token", label: "Bot de pagos — Token" },
-  { key: "telegram_payments_chat_id", label: "Bot de pagos — Chat ID" },
-  { key: "telegram_signups_token", label: "Bot de registros — Token" },
-  { key: "telegram_signups_chat_id", label: "Bot de registros — Chat ID" },
-  { key: "telegram_inactive_token", label: "Bot de cuentas inactivas — Token" },
-  { key: "telegram_inactive_chat_id", label: "Bot de cuentas inactivas — Chat ID" },
-  { key: "telegram_support_token", label: "Bot de soporte — Token" },
-  { key: "telegram_support_chat_id", label: "Bot de soporte — Chat ID" },
+  { key: "telegram_support_token", label: "Bot único de Telegram — Token" },
+  { key: "telegram_support_chat_id", label: "Bot único de Telegram — Chat ID" },
 ] as const;
 
 export const NotificationSettingsSection = () => {
@@ -87,8 +81,8 @@ export const NotificationSettingsSection = () => {
         <h2 className="font-serif text-xl">Notificaciones y avisos</h2>
       </div>
       <p className="text-sm text-muted-foreground mb-4">
-        Configure los bots de Telegram que reciben los avisos de pagos, registros nuevos y
-        contactos de cuentas inactivas y solicitudes de soporte.
+        Todos los registros, reportes de pago, mensajes de contacto y solicitudes de soporte
+        llegan al mismo bot, con títulos que identifican cada aviso. Se utiliza la configuración existente del bot de soporte.
       </p>
 
       {loading ? (
@@ -126,22 +120,10 @@ export const NotificationSettingsSection = () => {
               {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
               Guardar
             </Button>
-            {([
-              { kind: "payments", label: "Probar bot de pagos" },
-              { kind: "signups", label: "Probar bot de registros" },
-              { kind: "inactive", label: "Probar bot de inactivas" },
-              { kind: "support", label: "Probar bot de soporte" },
-            ] as const).map(({ kind, label }) => (
-              <Button
-                key={kind}
-                variant="outline"
-                disabled={testing === kind}
-                onClick={() => testBot(kind)}
-              >
-                {testing === kind ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
-                {label}
-              </Button>
-            ))}
+            <Button variant="outline" disabled={testing !== null} onClick={() => testBot("support")}>
+              {testing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Send className="h-4 w-4 mr-2" />}
+              Probar bot único
+            </Button>
           </div>
 
         </div>

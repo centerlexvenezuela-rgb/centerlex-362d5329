@@ -1,50 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
 } from "@/components/ui/dialog";
 
-type InstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-};
+import { useInstallPrompt } from "@/components/InstallPromptProvider";
 
 export const InstallAppButton = ({
   label = "Descargar App",
   url = "",
 }: { label?: string; url?: string }) => {
-  const [deferredPrompt, setDeferredPrompt] = useState<InstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
+  const { prompt: deferredPrompt, installed, clear } = useInstallPrompt();
   const [helpOpen, setHelpOpen] = useState(false);
   const text = label?.trim() || "Descargar App";
   const href = url?.trim()
     ? (/^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`)
     : "";
 
-
-  useEffect(() => {
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      (window.navigator as { standalone?: boolean }).standalone === true;
-    setInstalled(standalone);
-
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as InstallPromptEvent);
-    };
-    const onInstalled = () => {
-      setInstalled(true);
-      setDeferredPrompt(null);
-    };
-
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => {
-      window.removeEventListener("beforeinstallprompt", onPrompt);
-      window.removeEventListener("appinstalled", onInstalled);
-    };
-  }, []);
 
   if (href) {
     return (
@@ -56,7 +29,7 @@ export const InstallAppButton = ({
     );
   }
 
-  if (installed) return null;
+  if (installed) return <Button disabled variant="outline">Aplicación instalada</Button>;
 
   const handleClick = async () => {
     if (!deferredPrompt) {
@@ -65,8 +38,8 @@ export const InstallAppButton = ({
     }
     await deferredPrompt.prompt();
     const choice = await deferredPrompt.userChoice;
-    if (choice.outcome === "accepted") setInstalled(true);
-    setDeferredPrompt(null);
+    clear();
+    if (choice.outcome === "dismissed") setHelpOpen(true);
   };
 
   return (

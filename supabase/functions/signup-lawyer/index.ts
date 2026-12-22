@@ -1,3 +1,4 @@
+import { escapeTelegramHtml } from "../_shared/support.ts";
 import { adminClient, corsHeaders, json, sendTelegram } from "../_shared/telegram.ts";
 
 import { TRIAL_DAYS, trialEndsAt } from "../_shared/trial.ts";
@@ -71,15 +72,15 @@ Deno.serve(async (req) => {
     }
 
     const text =
-      `🆕 <b>Nuevo registro (prueba ${TRIAL_DAYS} días)</b>\n` +
-      `Abogado: ${first_name} ${last_name}\n` +
-      `Cédula: ${cedula}\n` +
-      `Inpreabogado: ${inpreabogado || "—"}\n` +
-      `Colegio: ${bar_number || "—"}\n` +
-      `Teléfono: ${phone || "—"}\n` +
-      `Email: ${email}\n` +
-      `Ubicación: ${[city, state].filter(Boolean).join(", ") || "—"}\n` +
-      `Prueba vence: ${new Date(trialEnds).toLocaleString("es-VE")}`;
+      `🆕 <b>Registro de nuevo usuario (prueba ${escapeTelegramHtml(String(TRIAL_DAYS))} días)</b>\n` +
+      `Abogado: ${escapeTelegramHtml(String(first_name))} ${escapeTelegramHtml(String(last_name))}\n` +
+      `Cédula: ${escapeTelegramHtml(String(cedula))}\n` +
+      `Inpreabogado: ${escapeTelegramHtml(String(inpreabogado || "—"))}\n` +
+      `Colegio: ${escapeTelegramHtml(String(bar_number || "—"))}\n` +
+      `Teléfono: ${escapeTelegramHtml(String(phone || "—"))}\n` +
+      `Email: ${escapeTelegramHtml(String(email))}\n` +
+      `Ubicación: ${escapeTelegramHtml(String([city, state].filter(Boolean).join(", ") || "—"))}\n` +
+      `Prueba vence: ${escapeTelegramHtml(String(new Date(trialEnds).toLocaleString("es-VE")))}`;
     const notified = await sendTelegram("signups", text);
 
     return json({ ok: true, trial_ends_at: trialEnds, notified });

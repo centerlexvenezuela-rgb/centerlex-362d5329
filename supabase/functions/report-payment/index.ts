@@ -1,3 +1,4 @@
+import { escapeTelegramHtml } from "../_shared/support.ts";
 import { adminClient, corsHeaders, json, sendTelegram } from "../_shared/telegram.ts";
 
 Deno.serve(async (req) => {
@@ -65,13 +66,13 @@ Deno.serve(async (req) => {
     if (error) throw error;
 
     const text =
-      `💵 <b>Nuevo reporte de pago</b>\n` +
-      `Abogado: ${name ?? "—"}\n` +
-      `Email: ${email ?? "—"}\n` +
-      `Mes: ${month}\n` +
-      `Monto: ${amount}\n` +
-      `Referencia: <code>${reference}</code>\n` +
-      `Fecha del pago: ${paidAt ? new Date(paidAt).toLocaleString("es-VE") : "—"}`;
+      `💵 <b>Reporte de pago</b>\n` +
+      `Abogado: ${escapeTelegramHtml(String(name ?? "—"))}\n` +
+      `Email: ${escapeTelegramHtml(String(email ?? "—"))}\n` +
+      `Mes: ${escapeTelegramHtml(String(month))}\n` +
+      `Monto: ${escapeTelegramHtml(String(amount))}\n` +
+      `Referencia: <code>${escapeTelegramHtml(String(reference))}</code>\n` +
+      `Fecha del pago: ${escapeTelegramHtml(String(paidAt ? new Date(paidAt).toLocaleString("es-VE") : "—"))}`;
     const notified = await sendTelegram("payments", text);
 
     return json({ payment: inserted, notified });

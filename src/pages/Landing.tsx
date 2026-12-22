@@ -5,8 +5,6 @@ import { useBranding, interpolate } from "@/hooks/useBranding";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { ReportPaymentDialog } from "@/components/ReportPaymentDialog";
-import { InstallAppButton } from "@/components/InstallAppButton";
-import { SupportButton } from "@/components/SupportButton";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -48,15 +46,16 @@ const Landing = () => {
       return toast.error(parsed.error.issues[0].message);
     }
     setSending(true);
-    const { error } = await supabase.from("contact_messages").insert({
+    const { data, error } = await supabase.functions.invoke("contact-request", { body: {
       first_name: parsed.data.first_name,
       last_name: parsed.data.last_name,
       email: parsed.data.email || null,
       message: parsed.data.message,
-    });
+    } });
     setSending(false);
-    if (error) return toast.error(error.message);
+    if (error || !data?.ok) return toast.error("No se pudo enviar el contacto. Inténtelo nuevamente.");
     toast.success(c.contact_success_message);
+    if (data.notified?.sent === false) toast.warning("Su contacto quedó guardado, pero el aviso a Telegram no pudo entregarse.");
     setForm({ first_name: "", last_name: "", email: "", message: "" });
   };
 
@@ -69,32 +68,6 @@ const Landing = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b bg-card/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className={`h-10 w-10 rounded flex items-center justify-center overflow-hidden ${branding.logo_url ? "" : "bg-gradient-gold shadow-gold"}`}>
-              {branding.logo_url ? (
-                <img src={branding.logo_url} alt={branding.app_title} className="h-full w-full object-contain" />
-              ) : (
-                <Scale className="h-5 w-5 text-primary" />
-              )}
-            </div>
-            <div>
-              <h1 className="font-serif text-base sm:text-lg leading-tight">{branding.app_title}</h1>
-              <p className="text-[10px] sm:text-xs text-muted-foreground">{branding.app_subtitle}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <InstallAppButton
-              label={c.install_button_label}
-              url={c.install_button_url}
-            />
-          </div>
-
-        </div>
-      </header>
-
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
         <div className="text-center max-w-3xl mx-auto">
@@ -253,20 +226,7 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t bg-card">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-muted-foreground">
-          <div className="mb-5 flex justify-center">
-            <SupportButton variant="footer" />
-          </div>
-          <div>{t(c.footer_text)}</div>
-          <div className="mt-1.5 flex items-center justify-center gap-3 text-[11px]">
-            <Link to="/privacidad" className="hover:text-accent transition-colors">Política de privacidad</Link>
-            <span className="opacity-40">·</span>
-            <Link to="/terminos" className="hover:text-accent transition-colors">Términos y condiciones</Link>
-          </div>
-        </div>
-      </footer>
+
     </div>
   );
 };

@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
 
     const result = await sendTelegram(
       kind,
-      `✅ <b>Prueba de notificaciones</b>\nBot: <code>${kind}</code>\nFecha: ${new Date().toLocaleString("es-VE")}`,
+      `✅ <b>Prueba de notificaciones</b>\nBot único de CenterLex (registros, pagos, contacto y soporte)\nFecha: ${new Date().toLocaleString("es-VE")}`,
     );
 
     if (!result.sent) {

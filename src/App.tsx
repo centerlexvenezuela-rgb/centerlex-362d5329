@@ -9,6 +9,9 @@ import { BrandingGate } from "@/components/BrandingGate";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AppLayout } from "@/components/AppLayout";
 import Landing from "./pages/Landing";
+import Downloads from "./pages/Downloads";
+import { PublicLayout } from "@/components/PublicLayout";
+import { InstallPromptProvider } from "@/components/InstallPromptProvider";
 import Auth from "./pages/Auth";
 import Signup from "./pages/Signup";
 import ResetPassword from "./pages/ResetPassword";
@@ -37,7 +40,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+    <InstallPromptProvider><TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
@@ -45,7 +48,7 @@ const App = () => (
         <BrandingGate>
         <AuthProvider>
           <Routes>
-            <Route path="/" element={<Landing />} />
+            <Route element={<PublicLayout />}><Route path="/" element={<Landing />} /><Route path="/descargas" element={<Downloads />} /></Route>
             <Route path="/directorio" element={<Directory />} />
             <Route path="/privacidad" element={<Privacy />} />
             <Route path="/terminos" element={<Terms />} />
@@ -83,7 +86,7 @@ const App = () => (
         </BrandingGate>
         </BrandingProvider>
       </BrowserRouter>
-    </TooltipProvider>
+    </TooltipProvider></InstallPromptProvider>
   </QueryClientProvider>
 );
 
