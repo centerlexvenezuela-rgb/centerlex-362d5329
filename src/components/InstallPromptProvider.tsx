@@ -1,17 +1,9 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-export type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
-const Context = createContext<{ prompt: InstallPromptEvent | null; installed: boolean; clear: () => void }>({ prompt: null, installed: false, clear: () => {} });
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
+import { installStore } from "@/lib/pwa-install";
+export type { InstallPromptEvent } from "@/lib/pwa-install";
+const Context = createContext({ ...installStore.getSnapshot(), request: installStore.request });
 export function InstallPromptProvider({ children }: { children: ReactNode }) {
-  const [prompt, setPrompt] = useState<InstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
-  useEffect(() => {
-    setInstalled(window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true);
-    const onPrompt = (e: Event) => { e.preventDefault(); setPrompt(e as InstallPromptEvent); };
-    const onInstalled = () => { setInstalled(true); setPrompt(null); };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
-  }, []);
-  return <Context.Provider value={{ prompt, installed, clear: () => setPrompt(null) }}>{children}</Context.Provider>;
+  const state = useSyncExternalStore(installStore.subscribe, installStore.getSnapshot);
+  return <Context.Provider value={{ ...state, request: installStore.request }}>{children}</Context.Provider>;
 }
 export const useInstallPrompt = () => useContext(Context);

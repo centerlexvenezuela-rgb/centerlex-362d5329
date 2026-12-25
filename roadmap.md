@@ -5,3 +5,9 @@
 - [x] Comprobar interfaz, pruebas y despliegue de avisos.
 
 Pendiente de contenido del administrador: enlace del APK y personalización opcional de imágenes y textos. La instalación real debe confirmarse en un teléfono desde el sitio publicado.
+
+## Corrección de instalación PWA
+- [x] Capturar el aviso antes de mostrar la aplicación y consumirlo una sola vez.
+- [x] Separar instalación disponible, espera, cancelación, instalación confirmada y ayuda por navegador.
+- [x] Comprobar pruebas automáticas y comportamiento en Chrome.
+- [ ] Instalación física en Android/iOS: requiere teléfonos y publicación de los cambios.
