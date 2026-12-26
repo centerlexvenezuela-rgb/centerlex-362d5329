@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import {
   Scale, LogIn, Send, Loader2, BookOpen, ShieldCheck,
-  Clock, Users, FileText, Sparkles,
+  Clock, Users, FileText, Sparkles, Banknote,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -53,9 +53,9 @@ const Landing = () => {
       message: parsed.data.message,
     } });
     setSending(false);
-    if (error || !data?.ok) return toast.error("No se pudo enviar el contacto. Inténtelo nuevamente.");
+    if (error || !data?.ok) return toast.error(c.contact_error_message);
     toast.success(c.contact_success_message);
-    if (data.notified?.sent === false) toast.warning("Su contacto quedó guardado, pero el aviso a Telegram no pudo entregarse.");
+    if (data.notified?.sent === false) toast.warning(c.contact_notification_warning);
     setForm({ first_name: "", last_name: "", email: "", message: "" });
   };
 
@@ -94,14 +94,14 @@ const Landing = () => {
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/registro">Registrarse — 15 días gratis</Link>
+              <Link to="/registro">{c.hero_register_label}</Link>
             </Button>
             <Button onClick={scrollToContact} size="lg" variant="outline">
               <Send className="h-5 w-5 mr-2" /> {c.hero_cta_secondary}
             </Button>
           </div>
           <div className="mt-4 flex justify-center">
-            <ReportPaymentDialog publicMode />
+            <ReportPaymentDialog publicMode trigger={<Button variant="outline" size="sm"><Banknote className="h-4 w-4 mr-2" />{c.hero_payment_label}</Button>} />
           </div>
         </div>
       </section>
@@ -150,19 +150,17 @@ const Landing = () => {
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-accent/5 to-primary/10 py-14 sm:py-20 border-y">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium mb-4">
-            <Users className="h-3.5 w-3.5" /> Directorio profesional verificado
+            <Users className="h-3.5 w-3.5" /> {t(c.directory_cta_badge)}
           </div>
           <h3 className="font-serif text-3xl sm:text-4xl mb-4 leading-tight">
-            ¿Necesitas un abogado en Venezuela?
+            {t(c.directory_cta_title)}
           </h3>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-            Encuentra profesionales del derecho en tu estado, con datos de contacto
-            directo por WhatsApp y correo. Asesoría jurídica confiable cerca de ti,
-            en cualquier región del país.
+            {t(c.directory_cta_description)}
           </p>
           <Button asChild size="lg" className="bg-primary hover:bg-primary-glow shadow-elegant">
             <Link to="/directorio">
-              <Users className="h-5 w-5 mr-2" /> Ver Directorio de Abogados
+              <Users className="h-5 w-5 mr-2" /> {c.directory_cta_label}
             </Link>
           </Button>
         </div>

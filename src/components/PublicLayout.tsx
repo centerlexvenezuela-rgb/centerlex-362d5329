@@ -34,13 +34,13 @@ export const PublicLayout = () => {
       <footer className="border-t bg-card">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-muted-foreground">
           <div className="mb-5 flex justify-center">
-            <SupportButton variant="footer" />
+            <SupportButton variant="footer" label={c.footer_support_label} />
           </div>
           <div>{t(c.footer_text)}</div>
           <div className="mt-1.5 flex items-center justify-center gap-3 text-[11px]">
-            <Link to="/privacidad" className="hover:text-accent transition-colors">Política de privacidad</Link>
+            <Link to="/privacidad" className="hover:text-accent transition-colors">{c.footer_privacy_label}</Link>
             <span className="opacity-40">·</span>
-            <Link to="/terminos" className="hover:text-accent transition-colors">Términos y condiciones</Link>
+            <Link to="/terminos" className="hover:text-accent transition-colors">{c.footer_terms_label}</Link>
           </div>
         </div>
       </footer>

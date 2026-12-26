@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Home, Loader2, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { RichTextEditor } from "@/components/RichTextEditor";
 
 type FieldDef = {
   key: keyof LandingContent;
@@ -16,6 +17,7 @@ type FieldDef = {
   multiline?: boolean;
   rows?: number;
   hint?: string;
+  rich?: boolean;
 };
 
 type Group = { title: string; description?: string; fields: FieldDef[] };
@@ -30,11 +32,15 @@ const groups: Group[] = [
   {
     title: "Sección principal (Hero)",
     description:
-      "El título y subtítulo principales se toman automáticamente del título de la aplicación. Puede personalizar la descripción y los botones aquí.",
+      "Puede personalizar el título, subtítulo, descripción y botones. Deje título o subtítulo vacíos para usar los de la aplicación.",
     fields: [
+      { key: "hero_title", label: "Título principal" },
+      { key: "hero_subtitle", label: "Subtítulo principal" },
       { key: "hero_description", label: "Descripción", multiline: true, rows: 5 },
       { key: "hero_cta_primary", label: "Botón principal (Ingresar)" },
       { key: "hero_cta_secondary", label: "Botón secundario (Solicitar)" },
+      { key: "hero_register_label", label: "Botón de registro" },
+      { key: "hero_payment_label", label: "Botón de reporte de pago" },
     ],
   },
   {
@@ -73,6 +79,17 @@ const groups: Group[] = [
       { key: "contact_message_placeholder", label: "Texto guía del mensaje", multiline: true, rows: 2 },
       { key: "contact_submit_label", label: "Botón de envío" },
       { key: "contact_success_message", label: "Mensaje al enviar con éxito" },
+      { key: "contact_error_message", label: "Mensaje si falla el envío" },
+      { key: "contact_notification_warning", label: "Aviso si falla la notificación" },
+    ],
+  },
+  {
+    title: "Invitación al directorio en la página de inicio",
+    fields: [
+      { key: "directory_cta_badge", label: "Texto destacado del directorio" },
+      { key: "directory_cta_title", label: "Título de la invitación" },
+      { key: "directory_cta_description", label: "Descripción de la invitación", multiline: true },
+      { key: "directory_cta_label", label: "Botón para ver el directorio" },
     ],
   },
   {
@@ -129,7 +146,31 @@ const groups: Group[] = [
   {
     title: "Pie de página",
     description: "Soporta {year}, {app_title} y {app_subtitle}.",
-    fields: [{ key: "footer_text", label: "Texto del pie de página" }],
+    fields: [
+      { key: "footer_text", label: "Texto del pie de página" },
+      { key: "footer_support_label", label: "Texto del botón de soporte" },
+      { key: "footer_privacy_label", label: "Texto del enlace de privacidad" },
+      { key: "footer_terms_label", label: "Texto del enlace de términos" },
+      { key: "legal_back_label", label: "Botón para volver desde las páginas legales" },
+    ],
+  },
+  {
+    title: "Política de privacidad",
+    description: "Edite el documento completo con títulos, párrafos, listas y enlaces. Se conserva el texto existente hasta que guarde cambios.",
+    fields: [
+      { key: "privacy_title", label: "Título de la política de privacidad" },
+      { key: "privacy_date", label: "Última actualización de privacidad" },
+      { key: "privacy_content", label: "Contenido de la política de privacidad", rich: true },
+    ],
+  },
+  {
+    title: "Términos y condiciones",
+    description: "Edite el documento completo. Guardar no cambia las reglas de funcionamiento de las cuentas.",
+    fields: [
+      { key: "terms_title", label: "Título de los términos y condiciones" },
+      { key: "terms_date", label: "Última actualización de términos" },
+      { key: "terms_content", label: "Contenido de los términos y condiciones", rich: true },
+    ],
   },
 ];
 
@@ -178,7 +219,7 @@ export const LandingContentSection = () => {
         </Button>
       </div>
       <p className="text-sm text-muted-foreground mb-6">
-        Edite todos los títulos y textos visibles en la página pública.
+        Edite los textos de inicio, descargas, política de privacidad y términos y condiciones. Guarde al finalizar.
       </p>
 
       <div className="space-y-8">
@@ -193,10 +234,12 @@ export const LandingContentSection = () => {
               {g.fields.map((f) => (
                 <div
                   key={f.key}
-                  className={`space-y-2 ${f.multiline ? "md:col-span-2" : ""}`}
+                  className={`space-y-2 ${f.multiline || f.rich ? "md:col-span-2" : ""}`}
                 >
                   <Label htmlFor={f.key}>{f.label}</Label>
-                  {f.multiline ? (
+                  {f.rich ? (
+                    <RichTextEditor value={form[f.key] ?? ""} onChange={(html) => update(f.key, html)} ariaLabel={f.label} />
+                  ) : f.multiline ? (
                     <Textarea
                       id={f.key}
                       rows={f.rows ?? 3}

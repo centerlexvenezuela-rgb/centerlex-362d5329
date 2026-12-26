@@ -10,10 +10,12 @@ import {
   AlignLeft, AlignCenter, AlignRight, AlignJustify, Undo, Redo, Link2,
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { useEffect } from "react";
 
 interface Props {
   value: string;
   onChange: (html: string) => void;
+  ariaLabel?: string;
 }
 
 const Toolbar = ({ editor }: { editor: Editor | null }) => {
@@ -55,7 +57,7 @@ const Toolbar = ({ editor }: { editor: Editor | null }) => {
   );
 };
 
-export const RichTextEditor = ({ value, onChange }: Props) => {
+export const RichTextEditor = ({ value, onChange, ariaLabel }: Props) => {
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -64,8 +66,15 @@ export const RichTextEditor = ({ value, onChange }: Props) => {
       Link.configure({ openOnClick: false, HTMLAttributes: { rel: "noopener" } }),
     ],
     content: value || "<p></p>",
+    editorProps: { attributes: { role: "textbox", "aria-label": ariaLabel || "Editor de texto", "aria-multiline": "true" } },
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
   });
+
+  useEffect(() => {
+    if (editor && !editor.isFocused && editor.getHTML() !== value) {
+      editor.commands.setContent(value || "<p></p>", { emitUpdate: false });
+    }
+  }, [editor, value]);
 
   return (
     <div className="rounded-md border border-input bg-card overflow-hidden">

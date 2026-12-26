@@ -11,3 +11,8 @@ Pendiente de contenido del administrador: enlace del APK y personalización opci
 - [x] Separar instalación disponible, espera, cancelación, instalación confirmada y ayuda por navegador.
 - [x] Comprobar pruebas automáticas y comportamiento en Chrome.
 - [ ] Instalación física en Android/iOS: requiere teléfonos y publicación de los cambios.
+
+## Edición de contenidos públicos
+- [x] Recuperar edición de términos y privacidad conservando el contenido vigente.
+- [x] Exponer los textos de inicio que aún están fijos.
+- [x] Comprobar editores reales del panel, guardado simulado sin alterar datos y visualización pública en computadora y móvil; 30 pruebas aprobadas.

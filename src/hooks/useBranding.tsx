@@ -1,7 +1,27 @@
+import { defaultPrivacyTitle, defaultPrivacyDate, defaultPrivacyContent, defaultTermsTitle, defaultTermsDate, defaultTermsContent } from "@/lib/legal-content";
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LandingContent {
+  hero_register_label: string;
+  directory_cta_badge: string;
+  directory_cta_title: string;
+  directory_cta_description: string;
+  directory_cta_label: string;
+  footer_privacy_label: string;
+  footer_terms_label: string;
+  footer_support_label: string;
+  hero_payment_label: string;
+  legal_back_label: string;
+  contact_error_message: string;
+  contact_notification_warning: string;
+  privacy_title: string;
+  privacy_date: string;
+  privacy_content: string;
+  terms_title: string;
+  terms_date: string;
+  terms_content: string;
+
   header_login_button: string;
   hero_title: string;
   hero_subtitle: string;
@@ -57,6 +77,25 @@ export interface LandingContent {
 }
 
 export const defaultLandingContent: LandingContent = {
+  hero_register_label: "Registrarse — 15 días gratis",
+  directory_cta_badge: "Directorio profesional verificado",
+  directory_cta_title: "¿Necesitas un abogado en Venezuela?",
+  directory_cta_description: "Encuentra profesionales del derecho en tu estado, con datos de contacto directo por WhatsApp y correo. Asesoría jurídica confiable cerca de ti, en cualquier región del país.",
+  directory_cta_label: "Ver Directorio de Abogados",
+  footer_privacy_label: "Política de privacidad",
+  footer_terms_label: "Términos y condiciones",
+  footer_support_label: "Soporte",
+  hero_payment_label: "Reportar pago",
+  legal_back_label: "Volver",
+  contact_error_message: "No se pudo enviar el contacto. Inténtelo nuevamente.",
+  contact_notification_warning: "Su contacto quedó guardado, pero el aviso a Telegram no pudo entregarse.",
+  privacy_title: defaultPrivacyTitle,
+  privacy_date: defaultPrivacyDate,
+  privacy_content: defaultPrivacyContent,
+  terms_title: defaultTermsTitle,
+  terms_date: defaultTermsDate,
+  terms_content: defaultTermsContent,
+
   header_login_button: "Ingresar",
   hero_title: "",
   hero_subtitle: "",

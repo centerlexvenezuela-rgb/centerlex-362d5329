@@ -26,7 +26,7 @@ const triggerClasses: Record<SupportVariant, string> = {
   panel: "h-14 w-full sm:w-auto rounded-lg bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover px-8 text-lg",
 };
 
-export function SupportButton({ variant = "inline" }: { variant?: SupportVariant }) {
+export function SupportButton({ variant = "inline", label }: { variant?: SupportVariant; label?: string }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
@@ -61,7 +61,7 @@ export function SupportButton({ variant = "inline" }: { variant?: SupportVariant
       <PopoverTrigger asChild>
         <Button variant="ghost" className={triggerClasses[variant]}>
           <WhatsAppIcon className={variant === "inline" ? undefined : "!h-6 !w-6"} />
-          {variant === "panel" ? "Soporte Técnico" : "Soporte"}
+          {label ?? (variant === "panel" ? "Soporte Técnico" : "Soporte")}
         </Button>
       </PopoverTrigger>
       <PopoverContent side="top" align={variant === "footer" ? "center" : "end"} className="w-80 max-w-[calc(100vw-2rem)] max-h-[80dvh] overflow-y-auto" aria-label="Soporte técnico">
