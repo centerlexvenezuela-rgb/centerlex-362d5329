@@ -21,7 +21,7 @@ export type Database = {
           disabled_account_text: string | null
           favicon_url: string | null
           id: string
-          landing_content: Json
+          landing_content: NonNullable<Json>
           logo_url: string | null
           meta_author: string
           meta_description: string
@@ -29,13 +29,14 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           app_subtitle?: string
           app_title?: string
           disabled_account_text?: string | null
           favicon_url?: string | null
           id?: string
-          landing_content?: Json
+          landing_content?: NonNullable<Json>
           logo_url?: string | null
           meta_author?: string
           meta_description?: string
@@ -49,7 +50,7 @@ export type Database = {
           disabled_account_text?: string | null
           favicon_url?: string | null
           id?: string
-          landing_content?: Json
+          landing_content?: NonNullable<Json>
           logo_url?: string | null
           meta_author?: string
           meta_description?: string
@@ -72,6 +73,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           client_id?: string | null
@@ -119,6 +121,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           case_number: string
           client_id: string
@@ -166,6 +169,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           cedula: string
@@ -202,6 +206,7 @@ export type Database = {
           message: string
           read: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -239,6 +244,7 @@ export type Database = {
           user_id: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           bar_association?: string | null
           city?: string | null
@@ -281,6 +287,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -307,13 +314,14 @@ export type Database = {
           file_name: string | null
           id: string
           kind: string
-          metadata: Json
+          metadata: NonNullable<Json>
           mime_type: string | null
           size_bytes: number | null
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           case_id: string
           content?: string | null
@@ -323,7 +331,7 @@ export type Database = {
           file_name?: string | null
           id?: string
           kind?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           mime_type?: string | null
           size_bytes?: number | null
           title: string
@@ -339,7 +347,7 @@ export type Database = {
           file_name?: string | null
           id?: string
           kind?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           mime_type?: string | null
           size_bytes?: number | null
           title?: string
@@ -364,6 +372,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -391,6 +400,7 @@ export type Database = {
           notes: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_usd?: number
           category_id: string
@@ -432,6 +442,7 @@ export type Database = {
           percentage: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -460,6 +471,7 @@ export type Database = {
           state: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           state: string
@@ -479,6 +491,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -509,6 +522,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           confirmed_at?: string | null
@@ -553,6 +567,7 @@ export type Database = {
           tope_dias_adicionales: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dias_adicionales_por_anio?: number
@@ -585,6 +600,7 @@ export type Database = {
           tasa_anual_porcentaje: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -633,6 +649,7 @@ export type Database = {
           user_id: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           account_active?: boolean
           ai_enabled?: boolean
@@ -704,6 +721,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -734,6 +752,7 @@ export type Database = {
           state: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           bar_association?: string | null
           city?: string | null
